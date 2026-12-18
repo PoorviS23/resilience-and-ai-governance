@@ -1,0 +1,43 @@
+inventory_date: "2026-12-18"
+
+ai_systems:
+  - model_id: "AI-001"
+    name: "AutoRefund Agent"
+    type: "AGENTIC"
+    risk_tier: "TIER_1_HIGH"
+    vendor_id: "VND-002"
+    owner: "VP Operations"
+    tools_allowed:
+      - "issue_refund"
+      - "send_customer_email"
+    human_approval_required: false      # <-- Planted RBI gap: Agent can move money with no human check
+    max_autonomous_value_inr: 5000
+    kill_switch_configured: false       # <-- Planted RBI gap: No kill-switch on a Tier 1 agent!
+    last_validation_date: "2026-07-01"  # <-- Planted RBI gap: Overdue re-validation (>90 days)
+
+  - model_id: "AI-002"
+    name: "KYC Doc Checker"
+    type: "GENAI"
+    risk_tier: "TIER_1_HIGH"
+    vendor_id: "VND-003"
+    owner: "Head of Compliance"
+    tools_allowed:
+      - "read_pan_aadhaar"
+      - "flag_for_review"
+    human_approval_required: true
+    max_autonomous_value_inr: 0
+    kill_switch_configured: true
+    last_validation_date: "2026-11-20"  # Compliant (recent)
+
+  - model_id: "AI-003"
+    name: "Internal Policy Search Bot"
+    type: "RAG"
+    risk_tier: "TIER_2_MEDIUM"
+    vendor_id: "VND-001"
+    owner: "GRC Lead"
+    tools_allowed:
+      - "read_confluence_docs"
+    human_approval_required: false
+    max_autonomous_value_inr: 0
+    kill_switch_configured: true
+    last_validation_date: "2026-10-05"  # Compliant
